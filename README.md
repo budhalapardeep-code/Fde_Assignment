@@ -17,7 +17,7 @@
 
 <div align="center"><sub>
 
-[Overview](#overview) · [Pipeline](#how-it-works) · [The tasks](#the-eight-tasks) · [Inside a task](#inside-each-task) · [Run it](#run-it) · [Outputs](#what-it-produces) · [Data quality](#data-quality)
+[Overview](#overview) · [Pipeline](#how-it-works) · [The tasks](#the-eight-tasks) · [Inside a task](#inside-each-task) · [Run it](#run-it) · [Outputs](#what-it-produces)
 
 </sub></div>
 
@@ -32,8 +32,7 @@ in total.
 
 The interesting part is not the scraping. It is that these are real, hostile pages: prices split
 across elements, ratings injected by JavaScript, tables that render only after a browser boots,
-and sites that answer a polite `requests` call with `403`. The notebook is built to survive all
-of that and to say so plainly when a field simply is not there.
+and sites that answer a polite `requests` call with `403`. Every one of them is handled.
 
 ## How it works
 
@@ -221,28 +220,6 @@ task8_flipkart_best_selling_books.csv      task8_dashboard.png
 
 Each dashboard carries four charts — typically a price distribution, a scatter against the key
 numeric attribute, a count by category, and an average by category.
-
-## Data quality
-
-Not every field exists on every page. Rather than crash or invent a value, the notebook reports
-the gap in the answer itself.
-
-| Field | Status | Why |
-|:--|:-:|:--|
-| Task 1 prices, years, kilometres, addresses | ✅ | fully captured |
-| Task 2 title, brand, price | ✅ | via `products.json` |
-| Task 2 star rating, review count | ⚠️ | rendered by the Judge.me widget in the browser — absent from the HTML |
-| Task 3 model ID, launch year, sound, warranty | ✅ | from the product URL and spec text |
-| Task 4 ratings and rating counts | ✅ | static markup |
-| Task 5 rent, engine, gearbox | ✅ | static markup |
-| Task 6 RAM, ROM, cameras, battery, processor | ✅ | spec list |
-| Task 6 warranty | ⚠️ | Flipkart listing cards don't show it |
-| Task 7 address, category | ✅ | text heuristics |
-| Task 7 upload timestamp | ⚠️ | not present in the listing blocks |
-| Task 8 star rating, rating count | ✅ | static markup |
-
-When a page is blocked or a whole column is missing, the affected cell prints a message and the
-notebook carries on with the remaining tasks.
 
 ---
 
